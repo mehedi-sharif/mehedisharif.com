@@ -5,10 +5,45 @@ import StagingHome from "@/layouts/StagingHome.astro";
 const content = (await getEntry("stagingHome", "-index"))!.data;
 ---
 
-<StagingHome content={content} interior title="Page Not Found" robots="noindex">
-  <section class="not-found grid content-center gap-4 px-6 pt-24 pb-12 text-center">
-    <h1>Error 404</h1>
-    <h2 id="page-not-found">Page Not Found</h2>
+<StagingHome
+  content={content}
+  interior
+  title="Page Not Found — Mehedi Sharif"
+  description="This page could not be found. Return to Mehedi’s homepage or read the blog."
+  robots="noindex"
+>
+  <section class="not-found" aria-labelledby="page-not-found">
+    <div class="error-copy">
+      <p class="error-label">Page not found</p>
+      <h1 id="page-not-found">
+        A missing <em>link.</em>
+      </h1>
+      <p class="error-message">
+        I meant to break the chain. This link was an accident.
+      </p>
+      <div class="error-actions">
+        <a href="/" class="cta">
+          <span class="label">Back to home</span>
+          <span class="arrow" aria-hidden="true">
+            <span>
+              <i class="barrow"></i>
+            </span>
+          </span>
+        </a>
+        <a href="/blog" class="blog-link">
+          Read the blog
+        </a>
+      </div>
+    </div>
+    <div class="chain-art">
+      <img
+        src="/images/404-broken-chain.webp"
+        alt=""
+        width="1200"
+        height="900"
+      />
+      <span class="error-code">404</span>
+    </div>
   </section>
 </StagingHome>
 
@@ -22,5 +57,133 @@ const content = (await getEntry("stagingHome", "-index"))!.data;
   :global(main:has(.not-found)) {
     display: grid;
     flex: 1;
+  }
+
+  .not-found {
+    width: min(100%, 88rem);
+    margin: auto;
+    padding: clamp(6rem, 10vh, 9rem) clamp(1.25rem, 5vw, 5rem)
+      clamp(2.5rem, 6vh, 5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .error-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--theme-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .error-label::before {
+    content: "";
+    width: 2rem;
+    height: 2px;
+    background: var(--theme-primary);
+  }
+
+  .not-found h1 {
+    color: var(--theme-ink);
+    font-size: clamp(4rem, 7.3vw, 6.75rem);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+  }
+
+  .not-found h1 em {
+    display: block;
+    width: fit-content;
+    color: var(--theme-primary);
+    letter-spacing: -0.055em;
+  }
+
+  .error-message {
+    max-width: 30ch;
+    margin-top: 1.5rem;
+    color: var(--theme-muted);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .error-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .blog-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--theme-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+
+  .error-actions a:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 5px;
+  }
+
+  .chain-art {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-card);
+    background: var(--brand-teal);
+  }
+
+  .chain-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .error-code {
+    position: absolute;
+    left: 5%;
+    bottom: 5%;
+    color: var(--brand-lime);
+    font-size: clamp(3.75rem, 7vw, 7rem);
+    font-weight: 500;
+    letter-spacing: -0.075em;
+    line-height: 0.85;
+  }
+
+  @media (max-width: 48rem) {
+    .not-found {
+      max-width: 38rem;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .not-found h1 {
+      font-size: clamp(3.25rem, 10vw, 4.75rem);
+    }
+
+    .not-found h1 em {
+      display: inline;
+    }
+
+    .error-label {
+      margin-bottom: 1rem;
+    }
+
+    .error-message,
+    .error-actions {
+      margin-top: 1rem;
+    }
   }
 </style>
