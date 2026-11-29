@@ -1,18 +1,26 @@
 ---
-import Base from "@/layouts/Base.astro";
+import { getEntry } from "astro:content";
+import StagingHome from "@/layouts/StagingHome.astro";
+
+const content = (await getEntry("stagingHome", "-index"))!.data;
 ---
 
-<Base title="Page Not Found">
-  <section class="section">
-    <div class="container">
-      <div class="flex h-[40vh] items-center justify-center">
-        <div class="text-center">
-          <h1 class="mb-4">Error 404</h1>
-          <div class="content">
-            <h2 id="page-not-found">Page Not Found</h2>
-          </div>
-        </div>
-      </div>
-    </div>
+<StagingHome content={content} interior title="Page Not Found" robots="noindex">
+  <section class="not-found grid content-center gap-4 px-6 pt-24 pb-12 text-center">
+    <h1>Error 404</h1>
+    <h2 id="page-not-found">Page Not Found</h2>
   </section>
-</Base>
+</StagingHome>
+
+<style>
+  :global(body:has(.not-found)) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  :global(main:has(.not-found)) {
+    display: grid;
+    flex: 1;
+  }
+</style>
