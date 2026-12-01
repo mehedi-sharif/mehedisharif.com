@@ -1,0 +1,470 @@
+---
+import { getEntry } from "astro:content";
+import StagingHome from "@/layouts/StagingHome.astro";
+
+const content = (await getEntry("stagingHome", "-index"))!.data;
+const bookingLink = content.footer.booking.link;
+---
+
+<StagingHome
+  content={content}
+  interior
+  title="The Business Roast — Growth consulting with Mehedi Sharif"
+  description="An honest second opinion for founders. Walk through your business as a customer with Mehedi Sharif, find where sales stall, and decide what you can take off your plate."
+>
+  <div class="roast">
+    <section class="intro frame" aria-labelledby="roast-title">
+      <div class="pitch">
+        <p class="kicker">
+          <span aria-hidden="true"></span> The Business Roast · Founder to
+          founder
+        </p>
+        <h1 id="roast-title">
+          What are you <em>missing?</em>
+        </h1>
+        <p class="lead">
+          When you run the business, you rarely get to be its customer. Why did
+          a promising enquiry go quiet? Why does your team still need you to
+          send a simple quote? I’ll give you an honest second opinion and help
+          you choose what to fix first.
+        </p>
+        <div class="actions">
+          <a class="book" href={bookingLink}>
+            Book a discovery call <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="#review">
+            See what we’ll review <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img
+          src="/images/personal/portrait.jpg"
+          alt="Mehedi Sharif wearing his UIHut polo"
+          width="724"
+          height="1056"
+          fetchpriority="high"
+        />
+        <figcaption>
+          <span class="person">Mehedi Sharif</span>
+          <span>Founder of Themefisher &amp; Zeon Studio</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="review" class="review frame" aria-labelledby="review-title">
+      <h2 id="review-title">
+        I’ll start as <em>your customer.</em>
+      </h2>
+      <dl class="review-list">
+        <div>
+          <dt>Walk the buying journey</dt>
+          <dd>
+            I’ll start on your website, choose an offer, and try to take the
+            next step. I’ll show you exactly where I hesitate and what I still
+            need to know before buying.
+          </dd>
+        </div>
+        <div>
+          <dt>Find the leak and a way forward</dt>
+          <dd>
+            We’ll trace a recent enquiry together. Where did the conversation
+            stop? I’ll share how other businesses handle that step and help you
+            pick one change worth testing.
+          </dd>
+        </div>
+        <div>
+          <dt>Buy back your time</dt>
+          <dd>
+            Show me a task that keeps landing back on your desk. We’ll work out
+            what your team can own, what you can automate, and how you’ll know
+            it’s working without checking every time.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="founder frame">
+      <section aria-labelledby="founder-title">
+        <h2 id="founder-title">
+          I’m <em>Mehedi Sharif.</em>
+        </h2>
+        <p>
+          I started Themefisher on my own. I designed the templates, wrote the
+          code, and had to figure out why people bought them. Since then, I’ve
+          built Zeon Studio, acquired UIHut, and sold two businesses.
+        </p>
+      </section>
+      <section aria-labelledby="why-title">
+        <h2 id="why-title">
+          Why I <em>do this.</em>
+        </h2>
+        <p>
+          I know my own products well enough to skip steps in my head. A new
+          customer has to work through every one of them. I offer founders a
+          second pair of eyes and a place to ask, honestly, “Am I working on the
+          right problem?”
+        </p>
+      </section>
+    </div>
+
+    <section class="example" aria-labelledby="example-title">
+      <div class="frame example-grid">
+        <div>
+          <p class="kicker">
+            <span aria-hidden="true"></span> An example from my own team
+          </p>
+          <h2 id="example-title">
+            A small edit needed <em>a developer.</em>
+          </h2>
+          <p class="example-intro">
+            Our team could write new website copy. To get it on the site, we had
+            to ask a developer. That extra step is the kind of thing I’ll look
+            for in your business.
+          </p>
+        </div>
+        <dl class="notes">
+          <div>
+            <dt>What we changed</dt>
+            <dd>
+              We built SitePins so the person editing the words could also
+              update the site, without touching code.
+            </dd>
+          </div>
+          <div>
+            <dt>What I’d ask you</dt>
+            <dd>
+              If a quote request comes in on Friday, can a teammate reply while
+              you’re away? If it waits until Monday for your approval, I’d look
+              at that before spending more on ads.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fit frame" aria-labelledby="fit-title">
+      <h2 id="fit-title">
+        Is this <em>for you?</em>
+      </h2>
+      <dl class="fit-list">
+        <div>
+          <dt>A good fit</dt>
+          <dd>
+            You have an offer people can buy and a problem you can show me. You
+            want someone to challenge your thinking, and you’re willing to try a
+            change with your team.
+          </dd>
+        </div>
+        <div>
+          <dt>When to skip it</dt>
+          <dd>
+            If you’re still choosing a business idea, wait until there’s
+            something a customer can try. If you already know the fix and want
+            someone to build it for you, you’re looking for implementation.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="close frame" aria-labelledby="close-title">
+      <div>
+        <h2 id="close-title">
+          Bring me <em>one problem.</em>
+        </h2>
+        <p>
+          Bring your website and one moment that made you think, “Why does this
+          keep happening?” We’ll use the discovery call to talk it through and
+          decide together whether a full roast makes sense.
+        </p>
+      </div>
+      <a class="book" href={bookingLink}>
+        Book a discovery call <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </div>
+</StagingHome>
+
+<style>
+  .roast {
+    color: var(--theme-ink);
+  }
+  .frame {
+    width: min(100% - clamp(2.5rem, 9vw, 10rem), 75rem);
+    margin-inline: auto;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.88fr;
+    align-items: center;
+    gap: clamp(2rem, 7vw, 7rem);
+    padding-block: clamp(6.8rem, 10vw, 9rem) clamp(3rem, 6vw, 6rem);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font: 600 0.72rem/1.4 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  .kicker span {
+    display: inline-block;
+    width: 2rem;
+    height: 3px;
+    background: currentColor;
+  }
+  .pitch .kicker {
+    color: var(--theme-primary);
+  }
+  .roast h1,
+  .roast h2 {
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+  }
+  .roast em {
+    letter-spacing: -0.055em;
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  .intro h1 {
+    margin-block: 1.2rem 1.6rem;
+    font-size: clamp(4rem, 7.6vw, 7.3rem);
+    line-height: 0.98;
+  }
+  .intro h1 em {
+    display: block;
+    color: var(--theme-primary);
+  }
+  .lead,
+  .founder p,
+  .close p,
+  .example-intro {
+    max-width: 43ch;
+    font-size: clamp(1.08rem, 1.45vw, 1.27rem);
+    line-height: 1.55;
+  }
+  .lead,
+  .founder p,
+  .review-list dd,
+  .fit-list dd,
+  .close p {
+    color: var(--theme-muted);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin-top: 1.8rem;
+  }
+  .book,
+  .text-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3rem;
+    gap: 0.7rem;
+    font-weight: 600;
+  }
+  .book {
+    padding: 0.75rem 1.3rem;
+    border-radius: 99px;
+    background: var(--theme-primary);
+    color: var(--theme-on-primary);
+  }
+  .book:hover {
+    background: var(--theme-primary-hover);
+  }
+  .book span {
+    font:
+      400 1.25rem/1 system-ui,
+      sans-serif;
+  }
+  .text-link {
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+  .roast a:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 4px;
+  }
+  .portrait {
+    margin: 0;
+    place-self: center;
+    width: 100%;
+    max-width: 28.5rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--brand-teal);
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.17;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .portrait figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1rem 1.4rem 1.1rem;
+    background: var(--brand-teal);
+    color: #e2e9dd;
+    font-size: 0.88rem;
+  }
+  .portrait .person {
+    color: var(--brand-lime);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  .roast h2 {
+    font-size: clamp(2.6rem, 4.5vw, 4.9rem);
+    line-height: 1.04;
+  }
+  .roast h2 em {
+    color: var(--theme-primary);
+  }
+  .review {
+    padding-block: clamp(2.1rem, 4vw, 4.5rem) clamp(3.5rem, 7vw, 7rem);
+    border-top: 1px solid var(--theme-border);
+    scroll-margin-top: 5.5rem;
+  }
+  .review-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.3rem, 4vw, 4rem);
+    margin-top: clamp(1.8rem, 3vw, 3rem);
+  }
+  .review-list dt {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    line-height: 1.22;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .review-list dd,
+  .fit-list dd,
+  .notes dd {
+    font-size: 1.06rem;
+    line-height: 1.55;
+  }
+  .example {
+    background: var(--brand-teal);
+    color: #f5f6ef;
+  }
+  .example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(2rem, 8vw, 7.5rem);
+    padding-block: clamp(3rem, 7vw, 7rem);
+  }
+  .example .kicker,
+  .example h2 em {
+    color: var(--brand-lime);
+  }
+  .example h2 {
+    margin-block: 1.3rem;
+    color: inherit;
+  }
+  .example-intro {
+    max-width: 35ch;
+    color: #e2e9dd;
+  }
+  .notes {
+    border-top: 1px solid #587874;
+  }
+  .notes div {
+    padding-block: 1.15rem;
+    border-bottom: 1px solid #587874;
+  }
+  .notes dt {
+    color: var(--brand-lime);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .founder,
+  .fit {
+    padding-block: clamp(3rem, 6vw, 6rem);
+  }
+  .founder,
+  .fit-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 7vw, 7rem);
+  }
+  .founder,
+  .close {
+    border-top: 1px solid var(--theme-border);
+  }
+  .founder h2 {
+    font-size: clamp(2.4rem, 4vw, 4rem);
+  }
+  .founder p,
+  .fit-list {
+    margin-top: 1.25rem;
+  }
+  .fit-list dt {
+    margin-bottom: 0.45rem;
+    color: var(--theme-primary);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+  .close {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding-block: clamp(3.5rem, 7vw, 7rem);
+  }
+  .close p {
+    margin-top: 1.2rem;
+    max-width: 60ch;
+  }
+  .close .book {
+    flex: none;
+  }
+  @media (max-width: 48rem) {
+    .intro,
+    .founder,
+    .fit-list,
+    .example-grid {
+      grid-template-columns: 1fr;
+    }
+    .intro {
+      padding-top: 6.5rem;
+      gap: 1.8rem;
+    }
+    .portrait {
+      max-width: 33rem;
+      justify-self: start;
+    }
+    .portrait img {
+      aspect-ratio: 1.45;
+      object-position: 50% 28%;
+    }
+    .review-list {
+      grid-template-columns: 1fr;
+    }
+    .review-list dd {
+      max-width: 55ch;
+    }
+    .close {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+  @media (max-width: 24rem) {
+    .intro h1 {
+      font-size: 3.5rem;
+    }
+    .actions {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+</style>
