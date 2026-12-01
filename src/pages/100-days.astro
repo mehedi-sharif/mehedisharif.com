@@ -1,0 +1,184 @@
+---
+import { getEntry } from "astro:content";
+import StagingHome from "@/layouts/StagingHome.astro";
+import { startDate, entries } from "@/data/hundred-days.mjs";
+
+const content = (await getEntry("stagingHome", "-index"))!.data;
+const byDate = new Map(entries.map((entry) => [entry.date, entry]));
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const moneyFormat = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+const money = (value?: number | null) =>
+  value == null ? "–" : moneyFormat.format(value);
+const rows = Array.from({ length: 100 }, (_, index) => {
+  const date = new Date(`${startDate}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + index);
+  const iso = date.toISOString().slice(0, 10);
+  return {
+    day: index + 1,
+    iso,
+    label: dateFormat.format(date),
+    entry: byDate.get(iso),
+  };
+});
+const total = (field: "earned" | "burned" | "receivable") =>
+  rows.reduce((sum, row) => sum + (row.entry?.[field] ?? 0), 0);
+---
+
+<StagingHome
+  content={content}
+  interior
+  title="100 days"
+  description="Daily income, spend, reach and receivables."
+  robots="noindex"
+>
+  <section class="tracker" aria-labelledby="tracker-title">
+    <h1 id="tracker-title">100 days</h1>
+    <p>
+      Target: $10,000 per month by the end of 100 days. Current income: under
+      $2,000 per month as of 24 November 2026.
+    </p>
+    <dl class="totals">
+      <div>
+        <dt>Total earned</dt>
+        <dd>{money(total("earned"))}</dd>
+      </div>
+      <div>
+        <dt>Total burned</dt>
+        <dd>{money(total("burned"))}</dd>
+      </div>
+      <div>
+        <dt>Total receivable pending</dt>
+        <dd>{money(total("receivable"))}</dd>
+      </div>
+    </dl>
+    <div
+      class="table-scroll"
+      role="region"
+      aria-label="100-day daily figures"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Day #</th>
+            <th scope="col">Date</th>
+            <th scope="col">Earned</th>
+            <th scope="col">Burned</th>
+            <th scope="col">Reach</th>
+            <th scope="col">Receivable</th>
+            <th scope="col">Client</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ day, iso, label, entry }) => (
+            <tr data-date={iso}>
+              <th scope="row">{day}</th>
+              <td>
+                <time datetime={iso}>{label}</time>
+              </td>
+              <td>{money(entry?.earned)}</td>
+              <td>{money(entry?.burned)}</td>
+              <td>{entry?.reach ?? "–"}</td>
+              <td>{money(entry?.receivable)}</td>
+              <td>{entry?.client || "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Dhaka",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+      document
+        .querySelector(`.tracker [data-date="${today}"]`)
+        ?.setAttribute("aria-current", "date");
+    })();
+  </script>
+</StagingHome>
+
+<style>
+  .tracker {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 7rem 1rem 3rem;
+    color: var(--foreground);
+  }
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  p {
+    line-height: 1.6;
+  }
+  .totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 2rem 0;
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.25rem;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .table-scroll:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--hairline);
+    text-align: right;
+    white-space: nowrap;
+  }
+  th {
+    font-weight: 500;
+  }
+  thead {
+    background: var(--surface);
+  }
+  th:nth-child(2),
+  td:nth-child(2),
+  th:last-child,
+  td:last-child {
+    text-align: left;
+  }
+  td:last-child {
+    white-space: normal;
+    min-width: 8rem;
+    max-width: 16rem;
+    overflow-wrap: anywhere;
+  }
+  tr[aria-current="date"] {
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  }
+</style>
