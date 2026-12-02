@@ -1,0 +1,39 @@
+---
+import config from "@/config/config.json";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  image?: string;
+  article?: boolean;
+}
+
+const { title, description, canonical, image, article = false } = Astro.props;
+const { site, metadata } = config;
+const pageUrl = new URL(canonical || Astro.url.pathname, site.base_url);
+const defaultImage = new URL(metadata.meta_image, site.base_url);
+const imageUrl = image ? new URL(image, site.base_url) : defaultImage;
+const isDefault = imageUrl.href === defaultImage.href;
+const alt = isDefault ? metadata.meta_image_alt : title;
+---
+
+<meta property="og:site_name" content={site.title} />
+<meta property="og:type" content={article ? "article" : "website"} />
+<meta property="og:url" content={pageUrl.href} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl.href} />
+<meta property="og:image:alt" content={alt} />
+{isDefault && (
+  <>
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(metadata.meta_image_width)} />
+    <meta property="og:image:height" content={String(metadata.meta_image_height)} />
+  </>
+)}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl.href} />
+<meta name="twitter:image:alt" content={alt} />

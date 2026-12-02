@@ -1,6 +1,7 @@
 ---
 import config from "@/config/config.json";
 import ThemeHead from "@/components/ThemeHead.astro";
+import SocialHead from "@/components/SocialHead.astro";
 import type { CollectionEntry } from "astro:content";
 import "@/styles/staging.css";
 import "@/styles/fonts.css";
@@ -35,6 +36,7 @@ const {
     <meta name="description" content={description} />
     {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonical} />
+    <SocialHead {title} {description} {canonical} />
     <link rel="icon" type="image/png" href={config.site.favicon} />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

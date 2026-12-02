@@ -26,6 +26,8 @@ const { title, meta_title, description, image } = post.data;
 <ImportedHome
   title={meta_title || `${title} — ${site.name}`}
   description={description}
+  image={image}
+  article
   noindex={post.data.noindex}
 >
   <PostSingle post={post} />
