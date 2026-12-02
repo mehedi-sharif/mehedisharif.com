@@ -25,7 +25,7 @@ export default defineConfig({
     react(),
     sitemap({
       filter: (page) =>
-        !/\/(posts\/sample-post|payment-request|meet|business-roast)\/?$/.test(
+        !/\/(posts\/sample-post|payment-request|meet|business-roast|100-days)\/?$/.test(
           new URL(page).pathname,
         ),
     }),
