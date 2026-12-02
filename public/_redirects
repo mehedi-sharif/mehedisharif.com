@@ -1,3 +1,5 @@
 /posts /blog 301
 /posts/ /blog 301
 /posts/page/* /blog/page/:splat 301
+/business-roast /mirror-as-a-service/ 301
+/business-roast/ /mirror-as-a-service/ 301
