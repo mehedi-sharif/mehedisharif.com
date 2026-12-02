@@ -28,7 +28,7 @@ async function readBody(request) {
   return { ...form, name: form.name ?? form.full_name };
 }
 
-async function handlePost({ request, env }) {
+async function handlePost({ request, env }, isApplication) {
   if (!env.GHL_TOKEN || !env.GHL_LOCATION_ID)
     return json({ ok: false, error: "Server not configured" }, 500);
 
@@ -54,6 +54,8 @@ async function handlePost({ request, env }) {
   if (!name) return json({ ok: false, error: "Name is required" }, 400);
   if (!email || !EMAIL_RE.test(email))
     return json({ ok: false, error: "A valid email is required" }, 400);
+  if (isApplication && !message)
+    return json({ ok: false, error: "A business question is required" }, 400);
 
   const [firstName, ...rest] = name.split(/\s+/);
   const lastName = rest.join(" ");
@@ -63,8 +65,8 @@ async function handlePost({ request, env }) {
       locationId: env.GHL_LOCATION_ID,
       firstName,
       email,
-      source: "mehedisharif.com contact form",
-      tags: ["website-contact"],
+      source: isApplication ? "Mirror as a Service application" : "mehedisharif.com contact form",
+      tags: isApplication ? ["website-contact", "mirror-as-a-service"] : ["website-contact"],
     };
     if (lastName) payload.lastName = lastName;
     if (phone) payload.phone = phone;
@@ -73,10 +75,11 @@ async function handlePost({ request, env }) {
     if (!res.ok) return json({ ok: false, error: "Could not submit" }, 502);
     const result = await res.json();
     const contactId = result?.contact?.id;
+    if (isApplication && !contactId) return json({ ok: false, error: "Could not submit" }, 502);
 
     if (message && contactId) {
       const note = await ghl(env, `/contacts/${encodeURIComponent(contactId)}/notes`, {
-        body: message,
+        body: isApplication ? `Mirror as a Service application\n\n${message}` : message,
       });
       if (!note.ok) return json({ ok: false, error: "Could not submit" }, 502);
     }
@@ -90,10 +93,14 @@ async function handlePost({ request, env }) {
 export async function onRequest(context) {
   if (context.request.method !== "POST")
     return json({ ok: false, error: "Method not allowed" }, 405);
-  const response = await handlePost(context);
+  const isApplication = new URL(context.request.url).searchParams.get("form") === "mirror";
+  const response = await handlePost(context, isApplication);
   const isJson = (context.request.headers.get("Content-Type") || "").includes("application/json");
   if (isJson) return response;
-  // Native form post: send the visitor back to the contact page.
+  // A native POST returns visitors to the form they used.
   const ok = response.ok && (await response.clone().json()).ok === true;
-  return Response.redirect(new URL(ok ? "/contact/?sent=1" : "/contact/?error=1", context.request.url), 303);
+  const destination = isApplication
+    ? `/mirror-as-a-service/#application-${ok ? "sent" : "error"}`
+    : `/contact/?${ok ? "sent" : "error"}=1`;
+  return Response.redirect(new URL(destination, context.request.url), 303);
 }

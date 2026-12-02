@@ -1,4 +1,6 @@
 for (const form of document.querySelectorAll("form[data-design-contact]")) {
+  if (form.dataset.contactReady) continue;
+  form.dataset.contactReady = "true";
   const button = form.querySelector('button[type="submit"]');
   const label = button.querySelector(".label");
   const status = form.querySelector('[role="status"]');
@@ -10,6 +12,7 @@ for (const form of document.querySelectorAll("form[data-design-contact]")) {
   } else if (form.id === "cForm" && pageStatus.has("error")) {
     status.textContent = form.dataset.error;
   }
+  if (form.dataset.preview) button.disabled = false;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -21,6 +24,10 @@ for (const form of document.querySelectorAll("form[data-design-contact]")) {
     status.classList.remove("ok");
     if (!name || !email || !message) {
       status.textContent = form.dataset.error;
+      return;
+    }
+    if (form.dataset.preview) {
+      status.textContent = form.dataset.preview;
       return;
     }
 

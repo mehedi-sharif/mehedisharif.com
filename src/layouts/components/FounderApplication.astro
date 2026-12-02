@@ -1,0 +1,123 @@
+---
+const isStaging = process.env.CF_PAGES_BRANCH === "staging";
+const previewOnly = import.meta.env.DEV && !isStaging;
+---
+
+<details id="apply" class="application">
+  <summary>Apply for a session</summary>
+  <form
+    method="post"
+    action={isStaging || previewOnly ? undefined : "/api/contact?form=mirror"}
+    data-design-contact={isStaging ? undefined : ""}
+    data-preview={
+      previewOnly
+        ? "Local preview only. Your application was not sent."
+        : undefined
+    }
+    data-success="Thank you. I’ve received your application."
+    data-error="Your application couldn’t be sent. Please try again."
+    data-sending="Sending…"
+  >
+    <label>
+      Your name
+      <input name="full_name" autocomplete="name" maxlength="200" required />
+    </label>
+    <label>
+      Your email
+      <input
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="254"
+        required
+      />
+    </label>
+    <label>
+      What’s your business, and what would you like to work through?
+      <textarea name="message" rows="4" maxlength="5000" required></textarea>
+    </label>
+    <div aria-hidden="true" hidden>
+      <input
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-label="Leave blank"
+      />
+    </div>
+    <button type="submit" disabled={isStaging || previewOnly}>
+      <span class="label">Send my application</span>
+    </button>
+    <p role="status">
+      {isStaging && "Applications are closed on this staging site."}
+      {previewOnly && "Local preview only. You can try the form here."}
+    </p>
+  </form>
+</details>
+<p class="application-result" id="application-sent">
+  Thank you. I’ve received your application.
+</p>
+<p class="application-result" id="application-error">
+  Your application couldn’t be sent. Open the form above to try again.
+</p>
+
+<style>
+  .application {
+    margin-block: 1.5em;
+    scroll-margin-top: 2em;
+  }
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  form,
+  label {
+    display: grid;
+    gap: 0.35rem;
+  }
+  form {
+    margin-block-start: 1.2em;
+    gap: 1em;
+  }
+  input,
+  textarea,
+  button {
+    font: inherit;
+  }
+  input,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 0.2em;
+    padding: 0.45em 0.6em;
+  }
+  textarea {
+    resize: vertical;
+  }
+  button {
+    justify-self: start;
+    padding: 0.5em 1em;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  [role="status"] {
+    margin: 0;
+  }
+  .application-result {
+    display: none;
+  }
+  .application-result:target {
+    display: block;
+  }
+</style>

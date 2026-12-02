@@ -1,0 +1,72 @@
+---
+import { getEntry } from "astro:content";
+import StagingHome from "@/layouts/StagingHome.astro";
+import config from "@/config/config.json";
+import { Content as Letter, frontmatter } from "@/data/mirror-letter.md";
+import FounderApplication from "@/components/FounderApplication.astro";
+
+const home = (await getEntry("stagingHome", "-index"))!.data;
+const { title, promise, description } = frontmatter;
+const canonical = new URL("mirror-as-a-service/", config.site.base_url).href;
+---
+
+<StagingHome content={home} interior title={title + " — Mehedi Sharif"} description={description} canonical={canonical}>
+  <div class="letter">
+    <article aria-labelledby="letter-promise">
+      <h1 class="promise" id="letter-promise">{promise}</h1>
+      <Letter />
+    </article>
+    <FounderApplication />
+  </div>
+</StagingHome>
+
+<style>
+  :global(html:not(.dark) body) {
+    background: white;
+  }
+
+  .letter {
+    box-sizing: border-box;
+    width: min(calc(100% - 1.5rem), 43.5rem);
+    margin: clamp(5.5rem, 9vw, 8rem) auto clamp(3rem, 7vw, 5rem);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-radius: 0.5rem;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 9%);
+    color: var(--theme-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  .promise {
+    margin: 0 0 1.75rem;
+    font-size: clamp(2rem, 5vw, 2.85rem);
+    text-wrap: balance;
+    line-height: 1.12;
+    font-weight: normal;
+    letter-spacing: -0.035em;
+  }
+
+  article :global(p),
+  article :global(ol),
+  article :global(ul) {
+    margin: 0 0 1.15em;
+  }
+
+  article :global(h2) {
+    margin: 2em 0 0.65em;
+    font-size: 1.25em;
+    line-height: 1.3;
+  }
+
+  article :global(ol),
+  article :global(ul) {
+    padding-inline-start: 1.45em;
+  }
+
+  article :global(li + li) {
+    margin-top: 0.45em;
+  }
+</style>
