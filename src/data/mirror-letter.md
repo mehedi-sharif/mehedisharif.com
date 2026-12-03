@@ -18,7 +18,13 @@ A few days ago, I shared this story with a friend. She said, “Why don’t you 
 
 Let me share a few stories so you can connect.
 
-**Reza, CEO of Technext,** called me and asked to buy my business. I told him, “Instead of buying my business, why not use these tricks to grow yours?” Those tips worked. He built an empire in the Bootstrap marketplace and became the number one theme provider in the Bootstrap ecosystem. Another day, I shared my vision of a dashboard where founders could see their impact. From that idea, he built OneSuit.io, which now has 50 enterprise clients on board.
+**Reza, CEO of TechNext**
+
+> Our template team grew to 16 people, and we held the number one spot in the Bootstrap marketplace for seven years.
+>
+> It started with a question I asked Mehedi. “We’re starting a Bootstrap marketplace. What do you think of our templates?” He looked through them and told me where the quality needed work. That conversation stayed with me. When I went back to my team, we set ourselves a goal of building five of the best Bootstrap templates in the world.
+>
+> Mehedi’s feedback helped us decide where to put our effort. That’s why, even today, when I need an honest second opinion about OneSuite, I still call him.
 
 **Parvez Akter, founder of ThriveDesk.** One day, I asked him, “Why don’t you build a Paddle plugin for the WordPress ecosystem and grab those customers?” He listened and started WPSmartPay. He went on to sell 10,000 subscriptions to that tool.
 
