@@ -17,6 +17,11 @@ const moneyFormat = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
 });
+const dueDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "Asia/Dhaka",
+});
 const money = (value?: number | null) =>
   value == null ? "–" : moneyFormat.format(value);
 const rows = Array.from({ length: 100 }, (_, index) => {
@@ -76,6 +81,7 @@ const total = (field: "earned" | "burned" | "receivable") =>
             <th scope="col">Burned</th>
             <th scope="col">Reach</th>
             <th scope="col">Receivable</th>
+            <th scope="col">Due date</th>
             <th scope="col">Client</th>
           </tr>
         </thead>
@@ -90,6 +96,13 @@ const total = (field: "earned" | "burned" | "receivable") =>
               <td>{money(entry?.burned)}</td>
               <td>{entry?.reach ?? "–"}</td>
               <td>{money(entry?.receivable)}</td>
+              <td>
+                {entry?.due ? (
+                  <time datetime={entry.due}>
+                    {dueDateFormat.format(new Date(`${entry.due}T00:00:00+06:00`))}
+                  </time>
+                ) : "–"}
+              </td>
               <td>{entry?.client || "–"}</td>
             </tr>
           ))}
