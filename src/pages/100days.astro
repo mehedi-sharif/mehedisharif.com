@@ -1,0 +1,851 @@
+---
+import { getEntry } from "astro:content";
+import StagingHome from "@/layouts/StagingHome.astro";
+
+const content = (await getEntry("stagingHome", "-index"))!.data;
+const title = "Mehedi’s 100-Day Plan";
+const description =
+  "From under $2,000 to $10,000 a month, with faith and family in the day. Day 1 is Tue, Nov 24, 2026. Day 100 is Wed, Mar 3, 2027.";
+
+const headings = {
+  "north-star": "North star",
+  "daily-schedule": "Daily schedule",
+  "your-6-work-hours": "Your 6 work hours",
+  "the-3-phases": "The 3 phases",
+  "mindset-and-habits": "Mindset and habits",
+  "your-guide-and-coach": "Your guide and coach",
+  "daily-check-in-for-your-guide": "Daily check-in for your guide",
+  "weekly-review": "Weekly review",
+  "later-when-you-feel-calm": "Later, when you feel calm",
+  "next-break-into-tasks": "Next: break into tasks",
+};
+
+const phases = [
+  {
+    title: "Phase 1: Foundation",
+    when: "Days 1–30 · Tue, Nov 24 to Wed, Dec 23, 2026",
+    focus:
+      "Build the daily routine. Set up one simple sales system. Learn the basics of selling.",
+    actions: [
+      [
+        "Money",
+        "Write your offers and track every deal. Write 3 clear offers: GHL agency, Upwork service, consulting. Keep one pipeline sheet. Update it every workday.",
+      ],
+      [
+        "Leads",
+        "Wake up your referrals first. List past clients and friends. Ask for referrals every week. Pick your best Facebook groups. Send Upwork proposals.",
+      ],
+      [
+        "Community",
+        "Show up and help. Help people in Facebook groups every day. Post on LinkedIn a few times a week. Give value before you sell.",
+      ],
+      [
+        "Delivery",
+        "Deliver on time, every time. List all clients and due dates. Make one checklist for each service you repeat.",
+      ],
+      [
+        "Learning",
+        "How to sell, only. Pick one sales course or book. Finish it before you start another. Use what you learn the same week.",
+      ],
+      [
+        "Spiritual",
+        "Make the night routine stick. Pray on time. Read some Quran, do dhikr and reflect from 10:30 to 11:00 PM.",
+      ],
+      [
+        "Family",
+        "Protect 7:00 PM. 30 minutes with your wife. Phone away. Ask her once a week what she enjoyed most.",
+      ],
+      [
+        "Habits",
+        "Cut the noise. WhatsApp off in work blocks, except the guide group. Facebook for community only. Journal all day in your notebook.",
+      ],
+    ],
+    checkpoints: [
+      [
+        "Money",
+        "3 offers written with prices; pipeline sheet in daily use; monthly income $3,000",
+      ],
+      ["Leads", "50 warm contacts listed; 20 referral asks sent"],
+      [
+        "Community",
+        "12 LinkedIn posts; known as a helper in 3 Facebook groups",
+      ],
+      ["Delivery", "A checklist for each main service; zero late deliveries"],
+      [
+        "Learning",
+        "1 sales course or book finished; your own sales call script written",
+      ],
+      ["Spiritual", "Night routine done on 25 of 30 nights"],
+      ["Family", "Wife time done on 25 of 30 days"],
+      [
+        "Habits",
+        "Time journal filled every day; charity done at its fixed time",
+      ],
+    ],
+  },
+  {
+    title: "Phase 2: Scale",
+    when: "Days 31–70 · Thu, Dec 24, 2026 to Mon, Feb 1, 2027",
+    focus:
+      "Do more sales calls. Make delivery faster with GHL. Turn happy clients into referrals.",
+    actions: [
+      [
+        "Money",
+        "More calls, better offers. Book sales calls every week. Offer monthly plans (retainers), not only one-time jobs. Follow up on every open deal.",
+      ],
+      [
+        "Leads",
+        "Build a referral habit. Ask every happy client for one referral. Keep your best Facebook groups. Drop groups that bring nothing.",
+      ],
+      [
+        "Community",
+        "Share proof. Post client results and short lessons on LinkedIn and in groups. Answer questions with real examples.",
+      ],
+      [
+        "Delivery",
+        "Systemize with GHL. Turn your checklists into GHL templates and automations. Write a short case study for each finished project.",
+      ],
+      [
+        "Learning",
+        "GHL in depth and your workflow. Learn one GHL feature each week and use it on a real client. Cut steps from your own workflow.",
+      ],
+      [
+        "Spiritual",
+        "Go a little deeper. Keep prayer on time. Add a little more Quran each week. Write one line of reflection each night.",
+      ],
+      [
+        "Family",
+        "Keep it steady. Keep 7:00 PM fixed. Plan one special time together on a Friday each month.",
+      ],
+      [
+        "Habits",
+        "Face judgement. Post your own view or a short video once a week. Let go of your old identity. Accept what you cannot change.",
+      ],
+    ],
+    checkpoints: [
+      ["Money", "Monthly income $6,000; at least 2 clients on monthly plans"],
+      ["Leads", "Referrals come in every week without chasing"],
+      ["Community", "Weekly proof posts on LinkedIn and in Facebook groups"],
+      ["Delivery", "3 case studies; main services built as GHL templates"],
+      ["Learning", "GHL features used on real clients; workflow is faster"],
+      ["Spiritual", "Night routine done most nights; reflection notes kept"],
+      ["Family", "Wife time kept; 1 special Friday a month"],
+      ["Habits", "1 public post or video a week; less time on low-value tasks"],
+    ],
+  },
+  {
+    title: "Phase 3: Close the gap",
+    when: "Days 71–100 · Tue, Feb 2 to Wed, Mar 3, 2027",
+    focus: "Close deals. Raise prices. Keep clients. Reach $10,000 a month.",
+    actions: [
+      [
+        "Money",
+        "Close and keep. Check the gap to $10,000 every Friday. Close open deals. Raise prices for new clients. Upsell current clients.",
+      ],
+      [
+        "Leads",
+        "Only the best sources. Spend lead time only on the sources that gave you paying clients. Stop the rest.",
+      ],
+      [
+        "Community",
+        "Be the GHL helper people know. Keep helping in groups and on LinkedIn. Invite people to talk when they need help.",
+      ],
+      [
+        "Delivery",
+        "Happy clients stay. Deliver on time. Send each client a short monthly result report.",
+      ],
+      [
+        "Learning",
+        "Less learning, more doing. Learn only what helps close or deliver this month. Keep the learning hours, use them on real work.",
+      ],
+      [
+        "Spiritual",
+        "Ramadan focus. Ramadan is expected to start around Feb 8–9, 2027 (the moon decides). Plan a Ramadan schedule with your guide.",
+      ],
+      [
+        "Family",
+        "Keep the promise. Keep your time with your wife, even in busy weeks.",
+      ],
+      [
+        "Habits",
+        "Lock in who you are now. Keep the journal, the WhatsApp rule and the charity time. Write what you will keep after day 100.",
+      ],
+    ],
+    checkpoints: [
+      ["Money", "Monthly income $10,000"],
+      ["Leads", "You know your 2 best lead sources"],
+      ["Community", "People reach out to you first"],
+      ["Delivery", "Every client gets a monthly report"],
+      ["Learning", "All learning time tied to real work"],
+      ["Spiritual", "A full Ramadan routine planned and kept"],
+      ["Family", "Wife time kept all 100 days"],
+      ["Habits", "Your day-100 letter to yourself written"],
+    ],
+  },
+];
+
+const dailyCheckIn = `Day __ of 100 · Date: ________
+
+1. Top 3 done today:
+   - 
+   - 
+   - 
+2. Work hours (target 1.5 each):
+   Leads __ · Community __ · Delivery __ · Learning __
+3. Leads: referral asks __ · new talks __ · Upwork proposals __
+4. Sales: calls __ · deals closed __ · money in $__
+5. Prayer on time: yes / no
+6. Time with my wife: yes / no
+7. I removed this from my to-do list: ________
+8. I am stuck on / I need help with: ________
+9. Tomorrow's top 3:
+   - 
+   - 
+   - 
+`;
+const weeklyReview = `Week __ · Days __ to __ · Friday review
+
+MONEY
+- Money in this week: $__   This month so far: $__
+- Gap to $10,000 a month: $__
+- Open deals in pipeline: __   Deals closed: __
+
+LEADS
+- Referral asks __ · Facebook group talks __ · LinkedIn talks __ · Upwork proposals __
+- Best source this week: ________
+
+COMMUNITY
+- LinkedIn posts __ · Helpful comments __
+
+DELIVERY
+- All work on time? yes / no   What was late and why: ________
+
+LEARNING
+- What I learned: ________   Where I used it: ________
+
+SPIRITUAL
+- Prayer on time days __ / 7 · Night routine days __ / 7
+
+FAMILY
+- Time with my wife days __ / 7
+
+HABITS
+- WhatsApp rule kept? · Facebook community only? · Journal every day? · Charity done?
+
+LOOK BACK
+- What worked: ________
+- What did not work: ________
+- What I will remove next week: ________
+- Top 3 for next week: ________
+- What I will ask my guide: ________
+`;
+---
+
+<StagingHome content={content} interior {title} {description} robots="noindex">
+  <article class="plan" aria-labelledby="plan-title">
+    <div class="plan-intro">
+      <h1 id="plan-title">{title}</h1>
+      <p class="summary">{description}</p>
+      <p class="tracker-link">
+        <a href="/100-days">See the daily tracker</a>
+      </p>
+    </div>
+
+    <nav class="plan-contents" aria-labelledby="plan-contents">
+      <p id="plan-contents">
+        <strong>Table of contents</strong>
+      </p>
+      <ul>
+        {Object.entries(headings).map(([id, label]) => (
+          <li>
+            <a href={`#${id}`}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <section class="plan-section" aria-labelledby="north-star">
+      <h2 id="north-star">{headings["north-star"]}</h2>
+      <div class="north-star">
+        <p>
+          <strong>In 100 days</strong>
+        </p>
+        <p>
+          Earn $10,000 a month from your GHL agency, Upwork clients and
+          consulting. Get things done. Remove what is less important.
+        </p>
+      </div>
+      <p>Where you stand today, Wed, Nov 25, 2026.</p>
+      <dl class="metrics">
+        <div>
+          <dt>Monthly income now</dt>
+          <dd>Under $2,000</dd>
+        </div>
+        <div>
+          <dt>Monthly income target</dt>
+          <dd>$10,000</dd>
+        </div>
+        <div>
+          <dt>of 100</dt>
+          <dd>Day 2</dd>
+        </div>
+        <div>
+          <dt>Work each day</dt>
+          <dd>6 hr</dd>
+        </div>
+      </dl>
+      <dl class="milestones">
+        <div>
+          <dt>Now</dt>
+          <dd>Under $2,000</dd>
+        </div>
+        <div>
+          <dt>Day 30</dt>
+          <dd>$3,000</dd>
+        </div>
+        <div>
+          <dt>Day 70</dt>
+          <dd>$6,000</dd>
+        </div>
+        <div>
+          <dt>Day 100</dt>
+          <dd>$10,000</dd>
+        </div>
+      </dl>
+      <p>
+        Day 30 and Day 70 amounts are proposed milestones. You can change them
+        with your guide. Top priority now: learn how to sell.
+      </p>
+    </section>
+
+    <section class="plan-section" aria-labelledby="daily-schedule">
+      <h2 id="daily-schedule">{headings["daily-schedule"]}</h2>
+      <p class="caption">
+        Saturday to Thursday. Friday is for rest, family and your weekly review.
+      </p>
+      <div
+        class="plan-scroll"
+        role="region"
+        aria-labelledby="daily-schedule"
+        tabindex="0"
+      >
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">What</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">8:00 AM</th>
+              <td>Wake up</td>
+            </tr>
+            <tr>
+              <th scope="row">10:00 AM–1:00 PM</th>
+              <td>Work block 1, 3 hours at the office</td>
+            </tr>
+            <tr>
+              <th scope="row">7:00–7:30 PM</th>
+              <td>Time with your wife, phone away</td>
+            </tr>
+            <tr>
+              <th scope="row">7:30–10:30 PM</th>
+              <td>Work block 2, 3 hours</td>
+            </tr>
+            <tr>
+              <th scope="row">10:30–11:00 PM</th>
+              <td>Quran, dhikr and reflection</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Pray each prayer on its time through the day. Carry your notebook all
+        day for time journaling.
+      </p>
+    </section>
+
+    <section class="plan-section" aria-labelledby="your-6-work-hours">
+      <h2 id="your-6-work-hours">{headings["your-6-work-hours"]}</h2>
+      <p class="caption">
+        Each part is 25%, so 1.5 hours a day. The order inside each block is a
+        proposal.
+      </p>
+      <div
+        class="plan-scroll"
+        role="region"
+        aria-labelledby="your-6-work-hours"
+        tabindex="0"
+      >
+        <table class="hours-table">
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Part</th>
+              <th scope="col">What you do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">10:00–11:30 AM</th>
+              <td>Delivery</td>
+              <td>Client work while your mind is fresh</td>
+            </tr>
+            <tr>
+              <th scope="row">11:30 AM–1:00 PM</th>
+              <td>Lead hunt</td>
+              <td>
+                Referral asks, Facebook groups, LinkedIn, Upwork proposals
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">7:30–9:00 PM</th>
+              <td>Community</td>
+              <td>Help and post in Facebook groups and on LinkedIn</td>
+            </tr>
+            <tr>
+              <th scope="row">9:00–10:30 PM</th>
+              <td>Learning</td>
+              <td>
+                How to sell first, then GHL and your workflow. Hard stop at
+                10:30.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        If a client call needs another time, swap two parts in the same day.
+        Keep 1.5 hours each.
+      </p>
+    </section>
+
+    <section class="plan-section" aria-labelledby="the-3-phases">
+      <h2 id="the-3-phases">{headings["the-3-phases"]}</h2>
+      {phases.map(({ title, when, focus, actions, checkpoints }, index) => (
+        <div class="phase">
+          <h3 id={`phase-${index + 1}`}>{title}</h3>
+          <p class="phase-date">{when}</p>
+          <p>{focus}</p>
+
+          <h4>Weekly actions</h4>
+          <ul>
+            {actions.map(([pillar, action]) => (
+              <li>
+                <strong>{pillar}</strong> — {action}
+              </li>
+            ))}
+          </ul>
+
+          <h4 id={`phase-${index + 1}-checkpoints`}>Proposed checkpoints</h4>
+          <p class="caption">
+            All numbers here are proposed. Change them with your guide.
+          </p>
+          <div
+            class="plan-scroll"
+            role="region"
+            aria-labelledby={`phase-${index + 1} phase-${index + 1}-checkpoints`}
+            tabindex="0"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Pillar</th>
+                  <th scope="col">By the end of this phase</th>
+                </tr>
+              </thead>
+              <tbody>
+                {checkpoints.map(([pillar, checkpoint]) => (
+                  <tr>
+                    <th scope="row">{pillar}</th>
+                    <td>{checkpoint}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="plan-section" aria-labelledby="mindset-and-habits">
+      <h2 id="mindset-and-habits">{headings["mindset-and-habits"]}</h2>
+      <ol>
+        <li>Get things done.</li>
+        <li>Remove less important work from your to-do list.</li>
+      </ol>
+      <ul>
+        <li>
+          <strong>WhatsApp</strong> — Off in work blocks, or switch it. Keep
+          only the guide group open.
+        </li>
+        <li>
+          <strong>Facebook</strong> — Community only. Groups for work. No
+          scrolling.
+        </li>
+        <li>
+          <strong>Learning</strong> — Limited and focused. One topic at a time,
+          only in the learning slot.
+        </li>
+        <li>
+          <strong>Charity</strong> — A fixed time. Proposed: every Friday. Pick
+          the time and keep it.
+        </li>
+        <li>
+          <strong>Identity</strong> — Drop your old identity. Act as the person
+          who earns $10,000 a month.
+        </li>
+        <li>
+          <strong>Acceptance</strong> — Accept what you cannot control. Note it
+          in your reflection, then move on.
+        </li>
+        <li>
+          <strong>Judgement</strong> — Beat the fear of judgement. Post, ask and
+          sell even when it feels hard.
+        </li>
+        <li>
+          <strong>Journal</strong> — Time journal all day. Write what you do and
+          when, in your paper notebook.
+        </li>
+      </ul>
+    </section>
+
+    <section class="plan-section" aria-labelledby="your-guide-and-coach">
+      <h2 id="your-guide-and-coach">{headings["your-guide-and-coach"]}</h2>
+      <ul>
+        <li>Guide (all 100 days): Mithila Khatun, founder of Legacy Maker</li>
+        <li>
+          Check-in: Every day in the WhatsApp group “Head to Head with Da Guide”
+        </li>
+      </ul>
+      <ul>
+        <li>
+          <a href="https://www.legacymakeros.com/">Legacy Maker</a>
+        </li>
+      </ul>
+    </section>
+
+    <section
+      class="plan-section"
+      aria-labelledby="daily-check-in-for-your-guide"
+    >
+      <h2 id="daily-check-in-for-your-guide">
+        {headings["daily-check-in-for-your-guide"]}
+      </h2>
+      <p class="caption">Copy, fill and post each night.</p>
+      <pre
+        tabindex="0"
+        aria-labelledby="daily-check-in-for-your-guide"
+      >{dailyCheckIn}</pre>
+    </section>
+
+    <section class="plan-section" aria-labelledby="weekly-review">
+      <h2 id="weekly-review">{headings["weekly-review"]}</h2>
+      <p class="caption">Every Friday. About 30 minutes.</p>
+      <pre tabindex="0" aria-labelledby="weekly-review">{weeklyReview}</pre>
+    </section>
+
+    <section class="plan-section" aria-labelledby="later-when-you-feel-calm">
+      <h2 id="later-when-you-feel-calm">
+        {headings["later-when-you-feel-calm"]}
+      </h2>
+      <ul>
+        <li>
+          <strong>Self-Authoring</strong> — Start with Present Authoring:
+          Faults. Come back on a good day.
+        </li>
+        <li>
+          <strong>Big Five</strong> — Take the test only once. Only when you
+          feel calm, fed, not rushed and alone.
+        </li>
+      </ul>
+    </section>
+
+    <section class="plan-section" aria-labelledby="next-break-into-tasks">
+      <h2 id="next-break-into-tasks">{headings["next-break-into-tasks"]}</h2>
+      <p class="caption">
+        First-week task candidates, Tue, Nov 24 to Mon, Nov 30, 2026. We pick
+        and break these down next.
+      </p>
+      <h3>Money</h3>
+      <ul>
+        <li>Write your current income by source, as your starting point.</li>
+        <li>Write 3 offers with prices: GHL agency, Upwork, consulting.</li>
+        <li>Make one pipeline sheet for all leads and deals.</li>
+      </ul>
+      <h3>Lead hunt</h3>
+      <ul>
+        <li>List 50 past clients, friends and warm contacts.</li>
+        <li>Send your first 5 referral asks.</li>
+        <li>Pick your top Facebook groups for leads.</li>
+        <li>Send Upwork proposals for good-fit jobs.</li>
+      </ul>
+      <h3>Community</h3>
+      <ul>
+        <li>Update your LinkedIn headline to match your offer.</li>
+        <li>Write your first 3 LinkedIn posts.</li>
+        <li>Help in Facebook groups every work day.</li>
+      </ul>
+      <h3>Delivery</h3>
+      <ul>
+        <li>List every active client and due date.</li>
+        <li>Make one checklist for your most repeated service.</li>
+      </ul>
+      <h3>Learning</h3>
+      <ul>
+        <li>Choose one sales course or book.</li>
+        <li>Write a short list of GHL topics to learn later.</li>
+      </ul>
+      <h3>Spiritual</h3>
+      <ul>
+        <li>Set prayer-time alarms.</li>
+        <li>Choose how much Quran you read each night.</li>
+      </ul>
+      <h3>Family</h3>
+      <ul>
+        <li>Tell your wife about your 7:00 PM time together.</li>
+      </ul>
+      <h3>Habits</h3>
+      <ul>
+        <li>Get your time journal notebook.</li>
+        <li>Set your WhatsApp rule and your Facebook rule.</li>
+        <li>Pick your fixed charity time.</li>
+        <li>Do your first weekly review on Fri, Nov 27.</li>
+      </ul>
+    </section>
+  </article>
+</StagingHome>
+
+<style>
+  .plan {
+    width: min(100%, 48rem);
+    margin-inline: auto;
+    padding: clamp(6.5rem, 13vw, 9rem) clamp(1rem, 4vw, 2rem) 4rem;
+    color: var(--foreground);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  .plan-intro h1 {
+    font-size: clamp(2.375rem, 7vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .summary {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  .tracker-link {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .plan a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .plan :is(a, .plan-scroll, pre):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .plan-contents {
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  .plan-contents ul {
+    margin-top: 0.4rem;
+  }
+
+  .plan-contents li {
+    break-inside: avoid;
+  }
+
+  @media (min-width: 38rem) {
+    .plan-contents ul {
+      columns: 2;
+      column-gap: 2rem;
+    }
+  }
+
+  .plan-section {
+    margin-top: 2rem;
+    padding: 1.75rem 0 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .plan-section h2 {
+    scroll-margin-top: 6rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .plan-section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .plan-section h4 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .plan-section > * + *,
+  .phase > * + * {
+    margin-top: 0.875rem;
+  }
+
+  .plan :is(ul, ol) {
+    padding-inline-start: 1.3em;
+  }
+
+  .plan li + li {
+    margin-top: 0.3rem;
+  }
+
+  .plan li::marker {
+    color: var(--accent);
+  }
+
+  .north-star {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--hairline);
+    border-inline-start: 0.25rem solid var(--brand-lime);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  .north-star strong {
+    color: var(--accent);
+  }
+
+  .metrics,
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+    border-block: 1px solid var(--hairline);
+  }
+
+  .metrics dt,
+  .milestones dt,
+  .phase-date,
+  .caption {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .metrics dd,
+  .milestones dd {
+    font-weight: 600;
+  }
+
+  .metrics > div {
+    display: grid;
+  }
+
+  .metrics dd {
+    grid-row: 1;
+  }
+
+  .metrics + .milestones {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  @media (max-width: 32rem) {
+    .metrics,
+    .milestones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .phase + .phase {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .phase h4 {
+    margin-top: 1.25rem;
+  }
+
+  .phase-date,
+  .phase h4 + .caption {
+    margin-top: 0.35rem;
+  }
+
+  .plan-scroll,
+  .plan pre {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--hairline);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  .plan table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    text-align: start;
+  }
+
+  .plan th,
+  .plan td {
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--hairline);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .plan th {
+    font-weight: 600;
+  }
+
+  .plan thead {
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  }
+
+  .plan tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .schedule-table {
+    min-width: 19rem;
+  }
+
+  .hours-table {
+    min-width: 30rem;
+  }
+
+  .schedule-table th:first-child,
+  .hours-table th:first-child {
+    white-space: nowrap;
+  }
+
+  .plan pre {
+    padding: 0.85rem 1rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+</style>
