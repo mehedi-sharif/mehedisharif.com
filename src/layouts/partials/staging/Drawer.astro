@@ -1,7 +1,13 @@
 ---
 import { getEntry } from "astro:content";
+import BookingCalendar from "@/components/BookingCalendar.astro";
+
+interface Props {
+  formEnabled: boolean;
+}
+
+const { formEnabled } = Astro.props;
 const details = (await getEntry("contact", "-index"))!.data;
-const site = (await getEntry("site", "-index"))!.data;
 ---
 
 <div class="dw-back" id="dwBack" aria-hidden="true"></div>
@@ -25,7 +31,10 @@ const site = (await getEntry("site", "-index"))!.data;
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <path d="M120 0H30c10 30 40 30 50 60s20 50 40 60Z" fill="var(--brand-lime)" />
+        <path
+          d="M120 0H30c10 30 40 30 50 60s20 50 40 60Z"
+          fill="var(--brand-lime)"
+        />
       </svg>
       <div>
         <span class="pill">30 MIN · FREE</span>
@@ -34,21 +43,36 @@ const site = (await getEntry("site", "-index"))!.data;
         </h3>
         <p>Book a 30-minute meeting at a time that works for you.</p>
       </div>
-      <a href={site.calendar.link} class="cta" target="_blank" rel="noopener">
+      <button
+        type="button"
+        class="cta"
+        id="dwBook"
+        aria-expanded="false"
+        aria-controls="dwCalendar"
+      >
         <span class="label">Book a meeting</span>
         <span class="arrow" aria-hidden="true">
           <span>
             <i class="barrow"></i>
           </span>
         </span>
-      </a>
+      </button>
     </div>
+    <section
+      class="dw-calendar"
+      id="dwCalendar"
+      aria-label="Booking calendar"
+      tabindex="-1"
+      hidden
+    >
+      <BookingCalendar instance="drawer" />
+    </section>
     <form
       class="dw-form"
       id="dwForm"
-      action="/api/contact"
+      action={formEnabled ? "/api/contact" : undefined}
       method="post"
-      data-design-contact
+      data-design-contact={formEnabled ? "" : undefined}
       data-success={details.form.success_message}
       data-error={details.form.error_message}
       data-sending={details.form.sending_label}
@@ -94,7 +118,7 @@ const site = (await getEntry("site", "-index"))!.data;
         ></textarea>
       </div>
       <div class="dw-send">
-        <button type="submit" class="cta">
+        <button type="submit" class="cta" disabled={!formEnabled}>
           <span class="label">{details.form.submit_label}</span>
           <span class="arrow" aria-hidden="true">
             <span>
@@ -102,7 +126,9 @@ const site = (await getEntry("site", "-index"))!.data;
             </span>
           </span>
         </button>
-        <span class="dw-status" id="dwStatus" role="status"></span>
+        <span class="dw-status" id="dwStatus" role="status">
+          {!formEnabled && "Message submissions will be available soon."}
+        </span>
       </div>
     </form>
     <a class="dw-status" href="/contact">

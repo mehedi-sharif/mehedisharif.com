@@ -46,6 +46,18 @@
   gap: calc(16px * var(--s));
   align-items: stretch;
 }
+.c-calendar {
+  margin-top: calc(40px * var(--s));
+  padding: 0;
+  scroll-margin-top: 100px;
+}
+.c-calendar h2 {
+  margin: 0 0 12px;
+  color: var(--heading);
+  font-size: var(--size-stat);
+  font-weight: 300;
+  line-height: 1.1;
+}
 /* booking card: brand graphic card like the NOW card */
 .c-book {
   position: relative;

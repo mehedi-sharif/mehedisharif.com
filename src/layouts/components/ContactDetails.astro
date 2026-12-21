@@ -1,5 +1,6 @@
 ---
 import { getEntry } from "astro:content";
+import BookingCalendar from "@/components/BookingCalendar.astro";
 import SocialContactLinks from "@/components/SocialContactLinks.astro";
 import "@/styles/contact.css";
 
@@ -9,7 +10,6 @@ interface Props {
 
 const { standalone = false } = Astro.props;
 const contact = (await getEntry("contact", "-index"))!.data;
-const site = (await getEntry("site", "-index"))!.data;
 const Heading = standalone ? "h1" : "h2";
 const BookingHeading = standalone ? "h2" : "h3";
 ---
@@ -30,9 +30,14 @@ const BookingHeading = standalone ? "h2" : "h3";
       Let’s make time to talk.
     </BookingHeading>
     <p>Book a 30-minute meeting at a time that works for you.</p>
-    <a class="contact-booking-button" href={site.calendar.link}>
-      Book a meeting <span aria-hidden="true">→</span>
-    </a>
+    <details class="contact-booking-details">
+      <summary class="contact-booking-button">
+        Book a meeting <span aria-hidden="true">⌄</span>
+      </summary>
+      <div class="contact-booking-calendar">
+        <BookingCalendar instance="drawer" />
+      </div>
+    </details>
   </section>
   <slot />
   <div class="contact-socials">

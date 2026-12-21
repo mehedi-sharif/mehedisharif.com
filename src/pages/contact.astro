@@ -1,5 +1,6 @@
 ---
 import StagingHome from "@/layouts/StagingHome.astro";
+import BookingCalendar from "@/components/BookingCalendar.astro";
 import "@/styles/staging-contact.css";
 import { getEntry } from "astro:content";
 const details = (await getEntry("contact", "-index"))!.data;
@@ -45,13 +46,16 @@ const content = (await getEntry("stagingHome", "-index"))!.data;
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M120 0H30c10 30 40 30 50 60s20 50 40 60Z" fill="var(--brand-lime)" />
+            <path
+              d="M120 0H30c10 30 40 30 50 60s20 50 40 60Z"
+              fill="var(--brand-lime)"
+            />
           </svg>
           <span class="pill">30 MIN · FREE</span>
           <h2>
             Let’s make time <i>to talk.</i>
           </h2>
-          <a href="/discover-call" class="cta">
+          <a href="#booking-calendar" class="cta">
             <span class="label">Book a meeting</span>
             <span class="arrow" aria-hidden="true">
               <span>
@@ -132,6 +136,15 @@ const content = (await getEntry("stagingHome", "-index"))!.data;
           </div>
         </form>
       </div>
+      <section
+        class="c-calendar"
+        id="booking-calendar"
+        aria-labelledby="booking-heading"
+        tabindex="-1"
+      >
+        <h2 id="booking-heading">Choose a time to meet</h2>
+        <BookingCalendar />
+      </section>
     </div>
   </section>
 </StagingHome>

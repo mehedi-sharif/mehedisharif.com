@@ -41,3 +41,86 @@ document.querySelectorAll(".cta").forEach((b) => {
   size.observe(b.querySelector(".arrow"));
   fit();
 });
+
+/* Contact drawer */
+(() => {
+  const drawer = document.getElementById("dw");
+  const book = document.getElementById("dwBook");
+  const calendar = document.getElementById("dwCalendar");
+  let trigger;
+
+  book.addEventListener("click", () => {
+    calendar.hidden = !calendar.hidden;
+    book.setAttribute("aria-expanded", String(!calendar.hidden));
+    if (!calendar.hidden) calendar.focus();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a[href]");
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !link ||
+      drawer.contains(link) ||
+      (link.target && link.target !== "_self") ||
+      (!link.hasAttribute("data-contact-open") &&
+        (link.origin !== location.origin ||
+          link.pathname.replace(/\/$/, "") !== "/contact" ||
+          link.hash))
+    )
+      return;
+    event.preventDefault();
+    if (drawer.open) return;
+    trigger = mobileMenu.contains(link) ? menuToggle : link;
+    drawer.showModal();
+    drawer.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      if (!drawer.open || drawer.dataset.closing) return;
+      document.body.classList.add("dw-open");
+      drawer
+        .querySelectorAll(".hl")
+        .forEach((highlight) => highlight.classList.add("in"));
+      window.lenis?.stop();
+    });
+  });
+  async function close() {
+    if (!drawer.open || drawer.dataset.closing) return;
+    drawer.dataset.closing = "true";
+    document.body.classList.remove("dw-open");
+    const slide = drawer
+      .getAnimations()
+      .find((animation) => animation.transitionProperty === "transform");
+    if (slide) {
+      const duration = slide.effect?.getComputedTiming().endTime ?? 0;
+      await Promise.race([
+        slide.finished.catch(() => {}),
+        new Promise((resolve) => setTimeout(resolve, duration + 50)),
+      ]);
+    }
+    drawer.close();
+    delete drawer.dataset.closing;
+    window.lenis?.start();
+    trigger?.focus({ preventScroll: true });
+  }
+  document.getElementById("dwX").addEventListener("click", close);
+  drawer.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    void close();
+  });
+  drawer.addEventListener("click", (event) => {
+    if (event.target !== drawer) return;
+    const bounds = drawer.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    )
+      void close();
+  });
+})();
