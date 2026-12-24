@@ -21,3 +21,7 @@ Set these in Pages > Settings > Environment variables (Production and Preview):
 - `GHL_LOCATION_ID`: `RulB9rnnRn2HFdQ5yzJT`
 
 For local testing with `npm run preview`, put them in an untracked `.dev.vars` file.
+
+## Agent handoff
+
+The MCP servers at `/mcp` and `/api/owner/mcp` store requests in GoHighLevel and need a few more secrets. See [AGENT-HANDOFF.md](AGENT-HANDOFF.md).
