@@ -27,11 +27,11 @@ export const entries = [
     client: "Chris Carson (EchoTwin $1,000), Themefisher ($144.35)",
   },
   {
-    date: "2026-12-04",
-    earned: 750,
-    client: "Craig Waterfall (Crag UK) — first payment",
+    date: "2026-12-07",
+    earned: 968.8,
+    client:
+      "Craig Waterfall (Crag UK $750 — settled via Relay), Themefisher ($218.80)",
   },
-  { date: "2026-12-07", earned: 218.8, client: "Themefisher" },
   { date: "2026-12-10", earned: 119.18, client: "Themefisher" },
   {
     date: "2026-12-11",
