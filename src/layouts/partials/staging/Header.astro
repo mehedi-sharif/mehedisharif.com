@@ -44,13 +44,7 @@ const localLink = (link: string) =>
       </li>
     ))}
   </ul>
-  <a
-    href={content.contact.link}
-    class="cta header-contact"
-    data-contact-open
-    aria-haspopup="dialog"
-    aria-controls="dw"
-  >
+  <a href={content.contact.link} class="cta header-contact">
     <span class="label">{content.contact.label}</span>
     <span class="arrow" aria-hidden="true">
       <span>
@@ -72,12 +66,5 @@ const localLink = (link: string) =>
   {content.items.map((item) => (
     <a href={localLink(item.link)}>{item.label}</a>
   ))}
-  <a
-    href={content.contact.link}
-    data-contact-open
-    aria-haspopup="dialog"
-    aria-controls="dw"
-  >
-    {content.contact.label}
-  </a>
+  <a href={content.contact.link}>{content.contact.label}</a>
 </nav>

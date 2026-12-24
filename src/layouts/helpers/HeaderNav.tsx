@@ -25,7 +25,7 @@ const HeaderNav = () => (
           <a
             key={item.url}
             href={item.url}
-            className={item.url === "/contact" ? "signature-nav-link signature-nav-contact" : "signature-nav-link"}
+            className={item.url === "/discover-call/" ? "signature-nav-link signature-nav-contact" : "signature-nav-link"}
           >
             {item.name}
           </a>
