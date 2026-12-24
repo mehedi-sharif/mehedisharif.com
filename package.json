@@ -4,7 +4,7 @@
   "description": "Astro and Tailwindcss based",
   "author": "zeon.studio",
   "license": "UNLICENSED",
-  "packageManager": "npm@11.12.1",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
