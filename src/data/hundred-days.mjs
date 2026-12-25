@@ -41,4 +41,16 @@ export const entries = [
     client: "Chris Carson (Zeon Studio)",
   },
   { date: "2026-12-24", earned: 110, client: "Barry (1supernova, ChatGPT)" },
+  {
+    date: "2027-01-08",
+    receivable: 2500,
+    due: "2027-01-08",
+    client: "Chris Carson (EchoTwin, robotics website — payment 1 of 2)",
+  },
+  {
+    date: "2027-01-20",
+    receivable: 2500,
+    due: "2027-01-20",
+    client: "Chris Carson (EchoTwin, robotics website — payment 2 of 2)",
+  },
 ];
