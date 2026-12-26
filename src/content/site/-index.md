@@ -18,8 +18,8 @@ navigation:
 - label: Blog
   link: /blog
 contact_button:
-  label: Contact
-  link: /contact
+  label: "Book1:1 Call"
+  link: /discover-call/
 socials:
 - name: Facebook
   icon: facebook

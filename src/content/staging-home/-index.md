@@ -151,8 +151,8 @@ navigation:
     - link: "#blog"
       label: Blog
   contact:
-    label: Contact
-    link: /contact
+    label: "Book1:1 Call"
+    link: /discover-call/
 footer:
   brand:
     image: /images/staging/signature.png
