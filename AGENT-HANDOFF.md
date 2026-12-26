@@ -71,11 +71,11 @@ RULES
 - Ask me to sign in to everything that's missing now, in one message, so you can do the rest without stopping.
 
 1. GET THE CODE READY
-- My repository is github.com/mehedi-sharif/mehedisharif.com. The new code is on the main branch of github.com/tfsomrat/mehedisharif.com.
-- In MY repository, create a branch called agent-handoff from my current main, merge that code into it and open a pull request to main. Keep any newer changes of mine, and tell me if there is a conflict. Don't open it from the other repository, because Cloudflare doesn't build previews for those.
+- My repository is github.com/mehedi-sharif/mehedisharif.com. The new code is in the open pull request from tfsomrat's main branch. Use that pull request and don't open another one.
+- Cloudflare doesn't build previews for pull requests from another repository. To get one, push the pull request's code to a branch called agent-handoff in MY repository. If my main has newer changes, merge them into that branch first, and tell me if there is a conflict.
 - Tell me in a few lines what the pull request changes. Read AGENT-HANDOFF.md in it for background.
 - With Node.js 24, run: corepack enable && pnpm install --frozen-lockfile && pnpm build && pnpm typecheck && pnpm test:handoff
-- Wait for the Cloudflare Pages check to pass, then open /agent/ on the preview address and check that it loads. Don't merge yet.
+- Wait for the Cloudflare Pages check on that branch to pass, then open /agent/ on the preview address and check that it loads. Don't merge yet.
 
 2. CREATE A NEW BOT FOR CLIENT REQUESTS
 - Don't do this job yourself. Create a new, separate bot called "Client requests" that does only this.
@@ -100,7 +100,7 @@ RULES
 - In Cloudflare's security rules for mehedisharif.com, add a rate limiting rule for the path /mcp: 20 requests per 10 seconds from one IP address. If a rate limiting rule already exists, ask me first.
 
 4. DEPLOY THE SITE
-- Show me the pull request, the preview result and the names of the variables you added. After I say yes, merge the pull request yourself.
+- Show me the pull request, the preview result and the names of the variables you added. After I say yes, merge the pull request yourself and delete the agent-handoff branch.
 - Merging to main deploys the site through Cloudflare Pages. Don't upload it any other way. Watch the production deployment until it finishes. If none starts within 10 minutes or it fails, show me the error.
 - Then check the live site yourself:
   - https://mehedisharif.com/, /contact/ and /agent/ all load.
