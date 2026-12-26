@@ -1,0 +1,223 @@
+---
+import { getEntry } from "astro:content";
+import StagingHome from "@/layouts/StagingHome.astro";
+import config from "@/config/config.json";
+import { agentPrompt, mcpUrl } from "@/data/agent-prompt.mjs";
+
+const home = (await getEntry("stagingHome", "-index"))!.data;
+const prompt = agentPrompt(config.site.base_url);
+const url = mcpUrl(config.site.base_url);
+const steps = [
+  {
+    title: "Your agent checks the fit",
+    text: "When you start something my agencies do, it asks if you want to hand it over.",
+  },
+  {
+    title: "You approve the brief",
+    text: "I’m only told about it once you’ve read it, said yes, and clicked the link in your email.",
+  },
+  {
+    title: "I read it and reply",
+    text: "My own agent messages me. My answer goes back to your agent and to your inbox.",
+  },
+];
+---
+
+<StagingHome
+  content={home}
+  interior
+  title="Connect your AI agent — Mehedi Sharif"
+  description="Copy one prompt into your AI agent so it can hand websites, apps and GoHighLevel projects to Mehedi Sharif."
+>
+  <div class="agent">
+    <h1>
+      Let your agent <i>talk to mine.</i>
+    </h1>
+    <p class="intro">
+      Copy this prompt and give it to your AI agent. It’ll set up the connection
+      and tell you if it needs anything from you.
+    </p>
+
+    <div class="prompt">
+      <div class="bar">
+        <h2 id="prompt-title">Prompt for your agent</h2>
+        <button type="button" id="copy-prompt">
+          Copy prompt
+        </button>
+      </div>
+      <pre
+        id="agent-prompt"
+        tabindex="0"
+        aria-labelledby="prompt-title"
+        data-lenis-prevent
+      >{prompt}</pre>
+    </div>
+    <p class="sr-only" role="status" id="copy-status"></p>
+
+    <ol class="steps">
+      {steps.map(({ title, text }) => (
+        <li>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="notes">
+      <p>
+        Some agents can’t add a connection themselves. If yours asks, paste this
+        address into its connector or MCP settings: <code>{url}</code>
+      </p>
+      <p>
+        I’m in Bangladesh (UTC+6) and asleep from 12 AM to 8 AM, so anything
+        sent overnight reaches me in the morning.
+      </p>
+    </div>
+  </div>
+</StagingHome>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#copy-prompt")!;
+  const prompt = document.querySelector<HTMLElement>("#agent-prompt")!;
+  const status = document.querySelector<HTMLElement>("#copy-status")!;
+  let reset: number | undefined;
+
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.textContent!);
+      button.textContent = "Copied";
+      status.textContent = "Prompt copied.";
+    } catch {
+      // Clipboard access can be blocked, so select the text for a manual copy.
+      getSelection()!.selectAllChildren(prompt);
+      button.textContent = "Press copy";
+      status.textContent = "Prompt selected. Copy it with your keyboard.";
+    }
+    clearTimeout(reset);
+    reset = window.setTimeout(() => (button.textContent = "Copy prompt"), 2500);
+  });
+</script>
+
+<style>
+  .agent {
+    box-sizing: border-box;
+    width: min(calc(100% - 2.5rem), 60rem);
+    margin: clamp(7rem, 12vw, 10.5rem) auto clamp(4rem, 9vw, 7rem);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  h1 i {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 400;
+  }
+
+  .intro {
+    max-width: 34rem;
+    margin: 1.25rem 0 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  .prompt {
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 0.875rem 0.875rem 1.5rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .bar h2 {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  button {
+    min-width: 8.5rem;
+    padding: 0.7rem 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--theme-primary-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  pre {
+    max-height: 26rem;
+    padding: 1.5rem;
+    overflow-y: auto;
+    color: var(--foreground);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  pre:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem;
+    margin-block: 3.5rem;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    color: var(--muted);
+  }
+
+  .steps h2 {
+    margin: 0.5rem 0 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .notes {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+
+  code {
+    color: var(--foreground);
+    font-size: 0.9375em;
+    overflow-wrap: anywhere;
+  }
+</style>
