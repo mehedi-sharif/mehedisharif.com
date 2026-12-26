@@ -15,7 +15,9 @@ body { margin: 0; min-height: 100vh; display: grid; place-items: center; backgro
 main { width: min(100% - 3rem, 32rem); padding-block: 3rem; overflow-wrap: anywhere; }
 h1 { margin: 0 0 1rem; font-size: 2rem; font-weight: 400; line-height: 1.15; }
 p { margin: 0 0 1.25rem; color: var(--muted); }
-strong { color: var(--ink); }
+dl { margin: 0 0 2rem; }
+dt { color: var(--muted); font-size: .875rem; }
+dd { margin: 0 0 1rem; white-space: pre-wrap; }
 button { padding: .8em 1.6em; border: 0; border-radius: 999px; background: var(--main); color: var(--on-main); font: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>

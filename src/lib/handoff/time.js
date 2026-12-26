@@ -2,7 +2,8 @@
 export const TIME_ZONE = "Asia/Dhaka";
 const WAKES_AT_HOUR = 8; // Asleep from 12 AM to 8 AM.
 const MINUTE = 60_000;
-const CHECK_DELAY = 30 * MINUTE;
+const MIN_WAIT = 30 * MINUTE;
+const MAX_WAIT = 24 * 60 * MINUTE;
 
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: TIME_ZONE,
@@ -42,10 +43,12 @@ export function whenAwake(ms) {
 export const isAsleep = (ms) => whenAwake(ms) !== ms;
 
 // When a client's agent should look for a reply, skipping the hours he is asleep.
-export function nextCheck(ms) {
-  const later = ms + CHECK_DELAY;
+// The longer nothing has happened, the longer the wait, up to a day.
+export function nextCheck(ms, lastActivity = ms) {
+  const wait = Math.min(Math.max(ms - lastActivity, MIN_WAIT), MAX_WAIT);
+  const later = ms + wait;
   const awake = whenAwake(later);
-  return awake === later ? later : awake + CHECK_DELAY;
+  return awake === later ? later : awake + MIN_WAIT;
 }
 
 export function availability(ms) {

@@ -26,13 +26,15 @@ The site has no database or file storage. Each project and each message is a not
 | `agent-handoff-waiting`     | Mehedi owes an answer                            |
 | `agent-handoff`             | Has confirmed at least one project               |
 
-Unconfirmed projects aren't deleted automatically. Clear them out now and then by deleting the note, and check that the contact isn't a real client before deleting the contact.
+The site takes up to 5 projects a day from one email address. It also stops for everyone once 30 addresses have unconfirmed projects from the last 24 hours, so strangers can't use it to send mass emails. Agents are then pointed to the contact page.
+
+A confirmation link works for 7 days. Expired and unconfirmed projects aren't deleted automatically. Clear them out now and then by deleting the note, and check that the contact isn't a real client before deleting the contact.
 
 Screenshots are share links in the brief or a message. Files can't be uploaded.
 
 ## Where to edit
 
-- Skills and match keywords: `src/data/mehedi-services.mjs`
+- Skills: `src/data/mehedi-services.mjs`
 - The clients' prompt: `src/data/agent-prompt.mjs`
 - Sleep hours: `src/lib/handoff/time.js` (the client prompt, `/agent` page and confirmation page also mention them)
 - Tools: `src/lib/handoff/public-server.js` and `src/lib/handoff/owner-server.js`
@@ -58,7 +60,7 @@ RULES
 
 1. GET THE CODE READY
 - My repository is github.com/mehedi-sharif/mehedisharif.com. The new code is on the main branch of github.com/tfsomrat/mehedisharif.com.
-- Copy that code to a new branch called agent-handoff in MY repository and open a pull request to main. Don't open it from the other repository, because Cloudflare doesn't build previews for those.
+- In MY repository, create a branch called agent-handoff from my current main, merge that code into it and open a pull request to main. Keep any newer changes of mine, and tell me if there is a conflict. Don't open it from the other repository, because Cloudflare doesn't build previews for those.
 - Tell me in a few lines what the pull request changes. Read AGENT-HANDOFF.md in it for background.
 - With Node.js 24, run: corepack enable && pnpm install --frozen-lockfile && pnpm build && pnpm typecheck && pnpm test:handoff
 - Wait for the Cloudflare Pages check to pass, then open /agent/ on the preview address and check that it loads. Don't merge yet.
@@ -88,7 +90,7 @@ BOT END
 - Then check:
   - https://mehedisharif.com/, /contact/ and /agent/ all load.
   - https://mehedisharif.com/api/owner/mcp answers 401 without a key. 503 means a secret is missing or wrong, so fix it and redeploy.
-  - A POST to https://mehedisharif.com/mcp with the headers "Content-Type: application/json" and "Accept: application/json, text/event-stream" and the body {"jsonrpc":"2.0","id":1,"method":"tools/list"} lists five tools. If you get a challenge page or a 403, tell me which Cloudflare setting blocks it.
+  - A POST to https://mehedisharif.com/mcp with the headers "Content-Type: application/json" and "Accept: application/json, text/event-stream" and the body {"jsonrpc":"2.0","id":1,"method":"tools/list"} lists four tools. If you get a challenge page or a 403, tell me which Cloudflare setting blocks it.
 - If my home page or contact page is broken, roll back to the previous deployment at once and tell me.
 
 5. CONNECT THE INBOX

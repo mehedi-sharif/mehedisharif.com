@@ -5,8 +5,9 @@ import { hasKey, seal, unseal } from "./seal.js";
 import { localTime } from "./time.js";
 
 const DAY = 86_400_000;
-export const CONFIRM_WITHIN = 7 * DAY;
-const MAX_PER_DAY = 5;
+const CONFIRM_WITHIN = 7 * DAY;
+const MAX_PER_ADDRESS = 5; // In 24 hours.
+const MAX_UNCONFIRMED = 30; // Addresses across the whole site, in 24 hours.
 const MAX_MESSAGES = 60;
 const MAX_CONTACTS = 20;
 const TAG = {
@@ -73,7 +74,11 @@ async function readContact(env, contactId) {
       const conversation = messages.filter(({ to }) => to === noteId);
       const last = conversation.at(-1);
       let status = "waiting";
-      if (!project.confirmedAt) status = "unconfirmed";
+      if (!project.confirmedAt)
+        status =
+          project.createdAt < Date.now() - CONFIRM_WITHIN
+            ? "expired"
+            : "unconfirmed";
       else if (last?.sender === "mehedi")
         status = last.kind === "declined" ? "closed" : "answered";
       return {
@@ -103,14 +108,45 @@ export const getByCode = (env, code) => getSealed(env, "code", code);
 export const getByConfirmToken = (env, token) =>
   getSealed(env, "confirm", token);
 
+// Every new project emails an address nobody has checked yet, so the site stops
+// after a set number. Search results lag by a few seconds, so a fast burst can
+// go slightly over.
+async function checkDailyCap(env, now) {
+  const { total } = await ghl(env, "POST", "/contacts/search", {
+    locationId: env.GHL_LOCATION_ID,
+    pageLimit: 1,
+    filters: [
+      { field: "tags", operator: "eq", value: TAG.unconfirmed },
+      {
+        field: "dateUpdated",
+        operator: "range",
+        value: { gte: new Date(now - DAY).toISOString() },
+      },
+    ],
+  });
+  if (total >= MAX_UNCONFIRMED) throw new LimitError();
+}
+
+const isSame = (project, input) =>
+  Object.keys(input).every(
+    (key) => JSON.stringify(project[key]) === JSON.stringify(input[key]),
+  );
+
 export async function createRequest(env, input, now) {
+  await checkDailyCap(env, now);
   // Only the address is saved until its owner confirms, so a stranger can't
   // rename an existing contact.
   const contactId = await upsertContact(env, { email: input.email });
   const recent = (await readContact(env, contactId)).filter(
     ({ project }) => project.createdAt > now - DAY,
   );
-  if (recent.length >= MAX_PER_DAY) throw new LimitError();
+  // Agents retry, so sending the same project again returns the first one.
+  const earlier = recent.find(
+    ({ status, project }) => status === "unconfirmed" && isSame(project, input),
+  );
+  if (earlier)
+    return { code: await seal(env, "code", earlier.id), alreadySent: true };
+  if (recent.length >= MAX_PER_ADDRESS) throw new LimitError();
 
   const project = { ...input, createdAt: now, confirmedAt: 0, alertedAt: 0 };
   await addTags(env, contactId, [TAG.unconfirmed]);

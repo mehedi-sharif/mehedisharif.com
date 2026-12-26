@@ -2,25 +2,28 @@
 // confirms it, Mehedi's bot is alerted and replies, and the client's agent reads
 // the reply. GoHighLevel and Grok are replaced by a local stand-in, so nothing
 // leaves this computer. Run with: pnpm test:handoff
-import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { createServer } from "node:http";
-import { after, before, test } from "node:test";
 import {
   Client,
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { after, before, test } from "node:test";
 import { alertMehedi } from "../src/lib/handoff/notify.js";
-import { findServices } from "../src/lib/handoff/public-server.js";
+import { createRequest } from "../src/lib/handoff/store.js";
 import { nextCheck, whenAwake } from "../src/lib/handoff/time.js";
 
 const PORT = 8797;
 const SITE = `http://127.0.0.1:${PORT}`;
 const OWNER_TOKEN = "local-test-owner-token-0123456789abcdef";
+const DAY = 86_400_000;
+const UNCONFIRMED = "agent-handoff-unconfirmed";
 const received = [];
 let failEmails = false;
 let standIn;
 let wrangler;
+let values;
 const contacts = new Map();
 let lastId = 0;
 
@@ -82,15 +85,17 @@ function crm(method, path, body) {
     return { contact: { id: contact.id } };
   }
   if (path === "/contacts/search") {
-    const tag = body.filters[0].value;
-    return {
-      contacts: [...contacts.values()]
-        .filter(({ tags }) => tags.has(tag))
-        .map(({ id }) => ({ id })),
-    };
+    const [tag, updated] = body.filters;
+    const since = updated ? Date.parse(updated.value.gte) : 0;
+    const found = [...contacts.values()].filter(
+      ({ tags, updatedAt }) => tags.has(tag.value) && updatedAt >= since,
+    );
+    return { contacts: found.map(({ id }) => ({ id })), total: found.length };
   }
   if (section === "tags") {
-    const { tags } = contacts.get(contactId);
+    const contact = contacts.get(contactId);
+    const { tags } = contact;
+    contact.updatedAt = Date.now();
     for (const tag of body.tags)
       if (method === "DELETE") tags.delete(tag);
       else tags.add(tag);
@@ -134,7 +139,7 @@ before(async () => {
   await new Promise((resolve) => standIn.listen(0, "127.0.0.1", resolve));
   const outside = `http://127.0.0.1:${standIn.address().port}`;
 
-  const values = {
+  values = {
     GHL_API_URL: outside,
     GHL_TOKEN: "test",
     GHL_LOCATION_ID: "test",
@@ -178,28 +183,20 @@ test("overnight requests wait until 8 AM in Dhaka", async () => {
   assert.equal(whenAwake(at("08:00:00")), at("08:00:00"));
   assert.equal(whenAwake(at("23:59:59")), at("23:59:59"));
   assert.equal(nextCheck(at("14:00:00")), at("14:30:00"));
-  assert.equal(nextCheck(at("23:45:00")), at("08:30:00") + 86_400_000);
+  assert.equal(nextCheck(at("23:45:00")), at("08:30:00") + DAY);
+  // The gap grows while nothing happens, up to a day.
+  assert.equal(nextCheck(at("14:00:00"), at("12:00:00")), at("16:00:00"));
+  assert.equal(nextCheck(at("20:00:00"), at("14:00:00")), at("08:30:00") + DAY);
+  assert.equal(
+    nextCheck(at("14:00:00"), at("14:00:00") - 9 * DAY),
+    at("14:00:00") + DAY,
+  );
 
   const env = { GROK_WEBHOOK_URL: "http://127.0.0.1:9", GROK_WEBHOOK_KEY: "k" };
   assert.equal(
     await alertMehedi(env, {}, "new_project", "", at("03:00:00")),
     false,
   );
-});
-
-test("tasks match the right service", () => {
-  const best = (task) => findServices(task)[0]?.name;
-  assert.equal(
-    best("Move our WordPress blog to something faster"),
-    "Website migration",
-  );
-  assert.equal(
-    best("Our GHL sales funnel and missed call texts are broken"),
-    "GoHighLevel setup and CRM",
-  );
-  assert.equal(best("Build a Shopify store"), "Shopify development");
-  assert.equal(best("Prepare my tax return"), undefined);
-  assert.equal(best("Write a poem about astronomy"), undefined);
 });
 
 test("a project goes from client to Mehedi and back", async () => {
@@ -210,7 +207,6 @@ test("a project goes from client to Mehedi and back", async () => {
   const tools = (await client.listTools()).tools.map(({ name }) => name);
   assert.deepEqual(tools, [
     "get_profile",
-    "check_fit",
     "send_project",
     "check_request",
     "send_message",
@@ -235,13 +231,31 @@ test("a project goes from client to Mehedi and back", async () => {
   assert.ok(!JSON.stringify(sent).includes(confirmLink().split("t=")[1]));
   const contact = contactFor("dana@example.com");
   assert.equal(contact.firstName, undefined, "no name before consent");
-  assert.ok(contact.tags.has("agent-handoff-unconfirmed"));
+  assert.ok(contact.tags.has(UNCONFIRMED));
+
+  // A retry gives a working code for the same project and sends no second email.
+  const retried = await call("send_project", project());
+  assert.match(retried.note, /already sent/);
+  assert.equal(emails().length, 1);
+  assert.equal(contact.notes.length, 1);
+  assert.equal(
+    (await call("check_request", { request_code: retried.request_code })).title,
+    project().title,
+  );
 
   // Mehedi can't see it yet. Opening the link doesn't confirm it, and the
   // agent can't confirm it with its own code.
   const id = `${contact.id}.${contact.notes[0].id}`;
   const opened = await fetch(confirmLink());
-  assert.ok((await opened.text()).includes("&lt;b&gt;our&lt;/b&gt;"));
+  const shown = await opened.text();
+  for (const part of [
+    "&lt;b&gt;our&lt;/b&gt;",
+    project().brief,
+    "screenshot?a=1&amp;b=2",
+    "Dana Client, dana@example.com",
+    "America/New_York",
+  ])
+    assert.ok(shown.includes(part), `the client sees: ${part}`);
   const cheat = await fetch(`${SITE}/api/handoff/confirm?t=${code}`, {
     method: "POST",
   });
@@ -259,7 +273,7 @@ test("a project goes from client to Mehedi and back", async () => {
   // Confirming twice sends one alert at most (none if it's night in Dhaka now).
   await fetch(confirmLink(), { method: "POST" });
   await fetch(confirmLink(), { method: "POST" });
-  await eventually(() => !contact.tags.has("agent-handoff-unconfirmed"));
+  await eventually(() => !contact.tags.has(UNCONFIRMED));
   assert.equal(contact.firstName, "Dana");
   const awake = whenAwake(Date.now()) <= Date.now();
   const listed = async () => (await owner.call("list_requests")).requests[0];
@@ -346,7 +360,7 @@ test("strangers can't read, fake or reach anything", async () => {
   }
 });
 
-test("a failed email saves nothing, and one address can't be flooded", async () => {
+test("a failed email saves nothing, and nobody can be flooded", async () => {
   const { call } = await connect("/mcp");
   const client_email = "flood@example.com";
   failEmails = true;
@@ -356,14 +370,49 @@ test("a failed email saves nothing, and one address can't be flooded", async () 
   );
   assert.equal(contactFor(client_email).notes.length, 0);
   failEmails = false;
+  const send = (title, email = client_email) =>
+    call("send_project", project({ title, client_email: email }));
   for (let i = 0; i < 5; i += 1)
-    assert.ok(
-      (await call("send_project", project({ client_email }))).request_code,
-    );
-  assert.match(
-    (await call("send_project", project({ client_email }))).error,
-    /Too many/,
+    assert.ok((await send(`Project ${i}`)).request_code);
+  assert.match((await send("Project 5")).error, /Too many/);
+
+  // Unconfirmed projects to many addresses stop the site, but old ones don't.
+  const crowd = Array.from({ length: 30 }, (_, i) => ({
+    id: `crowd${i}`,
+    tags: new Set([UNCONFIRMED]),
+    notes: [],
+    updatedAt: Date.now() - 2 * DAY,
+  }));
+  for (const contact of crowd) contacts.set(contact.id, contact);
+  assert.ok((await send("Fine", "first@example.com")).request_code);
+  for (const contact of crowd) contact.updatedAt = Date.now();
+  const sentBefore = emails().length;
+  assert.match((await send("Blocked", "second@example.com")).error, /Too many/);
+  assert.equal(emails().length, sentBefore);
+  assert.equal(contactFor("second@example.com"), undefined);
+  for (const { id } of crowd) contacts.delete(id);
+});
+
+test("a project nobody confirmed in 7 days expires", async () => {
+  const { client_name: name, client_email, ...rest } = project();
+  const email = "late@example.com";
+  const { code, confirmToken, contactId, noteId } = await createRequest(
+    values,
+    { ...rest, name, email, budget: "", deadline: "" },
+    Date.now() - 8 * DAY,
   );
+  const { call } = await connect("/mcp");
+  const checked = await call("check_request", { request_code: code });
+  assert.equal(checked.status, "expired");
+  assert.equal(checked.check_again_at, undefined);
+
+  const link = `${SITE}/api/handoff/confirm?t=${confirmToken}`;
+  assert.equal((await fetch(link, { method: "POST" })).status, 404);
+  const owner = await connect("/api/owner/mcp", {
+    Authorization: `Bearer ${OWNER_TOKEN}`,
+  });
+  const request_id = `${contactId}.${noteId}`;
+  assert.match((await owner.call("get_request", { request_id })).error, /No/);
 });
 
 test("agents without MCP support can call it with a plain web request", async () => {

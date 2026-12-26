@@ -1,7 +1,6 @@
 import { alertMehedi, escapeHtml } from "../../../src/lib/handoff/notify.js";
 import { page } from "../../../src/lib/handoff/page.js";
 import {
-  CONFIRM_WITHIN,
   confirmRequest,
   getByConfirmToken,
   isConfigured,
@@ -9,12 +8,26 @@ import {
 } from "../../../src/lib/handoff/store.js";
 import { isAsleep } from "../../../src/lib/handoff/time.js";
 
+const details = ({ links, name, email, ...project }) =>
+  Object.entries({
+    Project: project.title,
+    Brief: project.brief,
+    Budget: project.budget,
+    Deadline: project.deadline,
+    Links: links.join("\n"),
+    From: `${name}, ${email}`,
+    "Time zone": project.timeZone,
+  })
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`)
+    .join("");
+
 async function handle({ request, env, waitUntil }) {
   const now = Date.now();
   const token = new URL(request.url).searchParams.get("t") || "";
   let found = isConfigured(env) ? await getByConfirmToken(env, token) : null;
   const unconfirmed = found?.status === "unconfirmed";
-  if (!found || (unconfirmed && found.project.createdAt < now - CONFIRM_WITHIN))
+  if (!found || found.status === "expired")
     return page(
       "This link has expired",
       "<p>Ask your agent to send the project again.</p>",
@@ -25,8 +38,8 @@ async function handle({ request, env, waitUntil }) {
   if (request.method === "GET" && unconfirmed)
     return page(
       "Send this to Mehedi?",
-      `<p><strong>${escapeHtml(found.project.title)}</strong></p>
-<p>Your agent wrote a project brief for Mehedi Sharif. He'll see the brief, its links, your name and your email.</p>
+      `<p>This is everything your agent wrote for Mehedi Sharif. If something is wrong, close this page and ask your agent to send a corrected version.</p>
+<dl>${details(found.project)}</dl>
 <form method="post"><button>Yes, send it</button></form>`,
     );
 
