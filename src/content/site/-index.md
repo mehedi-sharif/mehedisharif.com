@@ -27,9 +27,6 @@ socials:
 - name: LinkedIn
   icon: linkedin
   link: https://www.linkedin.com/in/mehedi-sharif/
-- name: X
-  icon: x
-  link: https://x.com/mehedisharif
 - name: GitHub
   icon: github
   link: https://github.com/mehedi-sharif/
